@@ -1,0 +1,8 @@
+# file sampah Python dan Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# pengaman supaya kunci jawaban tidak ikut kalau root repo salah folder
+kunci jawaban/
+PANDUAN_ASISTEN.md
