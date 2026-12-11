@@ -19,6 +19,15 @@ MARK = "\n@@T|"
 #                     (tambahkan bool=True kalau hasilnya true/false)
 #   jenis "urut"    : kasus = (isi_array, jumlah_yang_diproses, array_hasil)
 #   jenis "matriks" : kasus = (matriks_3x3, matriks_hasil)
+#   jenis "pecahan"    : kasus = (n, hasil_pecahan)            fungsi satu bilangan (tipe double), hasil double (toleransi 0.001)
+#   jenis "angka" juga bisa: ekstra=["bawah", "atas"] (beberapa parameter tambahan), bool=True (hasil true/false)
+#   jenis "bilangan"    : kasus = (n, hasil)                    fungsi satu bilangan, hasil int
+#   jenis "dua"         : kasus = (a, b, hasil)                 fungsi dua bilangan, hasil int
+#   jenis "karakter"    : kasus = (n, huruf_hasil)              fungsi satu bilangan, hasil char
+#   jenis "rata"        : kasus = (isi_array, hasil_pecahan)    hasil double (toleransi 0.001)
+#   jenis "isi"         : kasus = (n, array_hasil)              fungsi mengisi array berukuran n (awalnya berisi 99)
+#   jenis "teks"        : kasus = (teks_masuk, teks_hasil)      fungsi mengubah array char langsung
+#   jenis "matriks_int" : kasus = (matriks_3x3, hasil_int)      fungsi matriks 3x3, hasil int
 # ---------------------------------------------------------------------------
 SOAL = {
     "A1": dict(judul='Kentang Ganjil', jenis='bool', fungsi='isGanjil', nama='n',
@@ -86,6 +95,57 @@ SOAL = {
     "C9": dict(judul='Harga Kentang Naik Terus', jenis='angka', fungsi='panjangDeretNaik', nama='harga',
                kasus=[([2, 3, 4, 1, 5, 6], 3), ([5, 4, 3, 2, 1], 1), ([1, 2], 2), ([2, 2, 2], 1),
                      ([3, 1, 2, 3, 4], 4)]),
+    "A8": dict(judul='Monyet di Hutan', jenis='isi', fungsi='isiHitung', nama='n',
+               kasus=[(5, [1, 2, 3, 4, 5]), (1, [1]), (10, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]),
+                     (3, [1, 2, 3]), (7, [1, 2, 3, 4, 5, 6, 7])]),
+    "A9": dict(judul='Suhu Rata-rata Kulkas', jenis='rata', fungsi='hitungRataRata', nama='suhu',
+               kasus=[([1, 2], 1.5), ([20, 25, 30], 25), ([10], 10), ([-2, -3], -2.5), ([1, 1, 1, 2], 1.25)]),
+    "A10": dict(judul='Kelipatan Tujuh Keberuntungan', jenis='angka', fungsi='hitungKelipatanTujuh', nama='angka',
+                kasus=[([7, 14, 3, 21, 10], 3), ([1, 2, 3], 0), ([0, 7], 2), ([-14, -7, 5], 2), ([49], 1)]),
+    "A11": dict(judul='Nilai Huruf di Rapor', jenis='karakter', fungsi='nilaiHuruf', nama='nilai',
+                kasus=[(85, 'A'), (70, 'B'), (55, 'C'), (40, 'D'), (39, 'E')]),
+    "A12": dict(judul='Mencari Posisi Kentang', jenis='angka', fungsi='cariPosisi', nama='angka', ekstra='dicari',
+                kasus=[([4, 7, 9, 7], 1, 7), ([4, 7, 9], -1, 5), ([5], 0, 5), ([3, 3, 3], 0, 3),
+                      ([1, 2, 3, 4], 3, 4)]),
+    "A13": dict(judul='Jumlah Kentang Genap', jenis='angka', fungsi='jumlahGenap', nama='angka',
+                kasus=[([1, 2, 3, 4], 6), ([1, 3, 5], 0), ([-4, 3, -2], -6), ([0, 5], 0), ([8], 8)]),
+    "A14": dict(judul='Susunan Kardus', jenis='bilangan', fungsi='hitungFaktorial', nama='n',
+                kasus=[(5, 120), (0, 1), (1, 1), (3, 6), (10, 3628800)]),
+    "A15": dict(judul='Tahun Kabisat Pak Dengklek', jenis='bool', fungsi='isKabisat', nama='tahun',
+                kasus=[(2024, True), (2023, False), (1900, False), (2000, True), (2100, False)]),
+    "B7": dict(judul='Kode Rahasia Digit', jenis='bilangan', fungsi='jumlahDigit', nama='n',
+               kasus=[(123, 6), (0, 0), (5, 5), (1000, 1), (99999, 45)]),
+    "B8": dict(judul='Deret Kentang Berlipat', jenis='isi', fungsi='isiFibonacci', nama='n',
+               kasus=[(1, [1]), (2, [1, 1]), (5, [1, 1, 2, 3, 5]), (8, [1, 1, 2, 3, 5, 8, 13, 21]),
+                     (10, [1, 1, 2, 3, 5, 8, 13, 21, 34, 55])]),
+    "B9": dict(judul='Antrean Sudah Urut?', jenis='angka', fungsi='apakahUrutNaik', nama='angka', bool=True,
+               kasus=[([1, 2, 3, 4], True), ([5], True), ([1, 2, 2, 3], True), ([1, 3, 2, 4], False),
+                     ([1, 2, 3, 2], False)]),
+    "B10": dict(judul='Pesan Berteriak', jenis='teks', fungsi='keKapital', nama='kalimat',
+                kasus=[("halo", "HALO"), ("Halo Dunia", "HALO DUNIA"), ("ABC", "ABC"), ("a1b2 c", "A1B2 C"),
+                      ("z", "Z")]),
+    "B11": dict(judul='Selisih Suhu Terjauh', jenis='angka', fungsi='hitungRentang', nama='suhu',
+                kasus=[([3, 9, 1, 6], 8), ([-5, -2, -9], 7), ([4, 4, 4], 0), ([-10, 10], 20), ([100, 50, 75], 50)]),
+    "B12": dict(judul='Kardus Sama Besar', jenis='dua', fungsi='hitungFPB', nama='a', nama2='b',
+                kasus=[(12, 18, 6), (18, 12, 6), (12, 4, 4), (7, 5, 1), (9, 9, 9)]),
+    "B13": dict(judul='Bilangan Sempurna', jenis='bool', fungsi='isSempurna', nama='n',
+                kasus=[(6, True), (28, True), (1, False), (12, False), (496, True)]),
+    "B14": dict(judul='Diagonal Kebun', jenis='matriks_int', fungsi='jumlahDiagonal', nama='matriks',
+                kasus=[([[1, 2, 3], [4, 5, 6], [7, 8, 9]], 15), ([[1, 0, 0], [0, 1, 0], [0, 0, 1]], 3),
+                      ([[0, 0, 1], [0, 1, 0], [1, 0, 0]], 1), ([[-1, 2, 3], [4, -5, 6], [7, 8, -9]], -15),
+                      ([[2, 9, 9], [9, 3, 9], [9, 9, 4]], 9)]),
+    "B15": dict(judul='Kentang dalam Rentang', jenis='angka', fungsi='hitungDalamRentang', nama='berat',
+                ekstra=['bawah', 'atas'],
+                kasus=[([1, 5, 10, 15, 20], 3, 5, 15), ([1, 2, 3], 0, 5, 10), ([7], 1, 7, 7), ([-5, 0, 5], 2, -5, 0),
+                      ([3, 8, 12, 8], 2, 8, 8)]),
+    "A16": dict(judul='Oven Kentang Panggang', jenis='pecahan', fungsi='celsiusKeFahrenheit', nama='c',
+                kasus=[(0, 32.0), (100, 212.0), (-40, -40.0), (37, 98.6), (36.5, 97.7)]),
+    "B16": dict(judul='Rata-rata Suhu Gudang', jenis='rata', fungsi='hitungRataCelsius', nama='suhuF',
+                kasus=[([32, 212], 50.0), ([50], 10.0), ([32, 41], 2.5), ([98, 100, 104], 38.148148148148145),
+                      ([-40, 14], -25.0)]),
+    "C10": dict(judul='Dua Kentang Paling Mirip', jenis='angka', fungsi='selisihTerkecil', nama='berat',
+                kasus=[([8, 1, 5, 3], 2), ([4, 4, 9], 0), ([1, 100], 99), ([-5, -2, -9], 3),
+                      ([10, 3, 7, 15, 8], 1)]),
 }
 
 JUDUL = {k: f"Soal {k}: {v['judul']}" for k, v in SOAL.items()}
@@ -143,6 +203,79 @@ void cek(int no, int data[3][3], int harapan[3][3]) {
 """
 
 
+_KEPALA_KARAKTER = r"""#include <string>
+#include <sstream>
+std::string K(char c) {
+    if (c >= 32 && c < 127 && c != '|') return std::string("'") + c + "'";
+    std::ostringstream o; o << "(kode " << (int) c << ")"; return o.str();
+}
+void cekK(int no, std::string input, char hasil, char harapan) {
+    std::cout << "\n@@T|" << no << "|" << (hasil == harapan ? 1 : 0) << "|" << input << "|" << K(hasil) << "|" << K(harapan) << std::endl;
+}
+"""
+
+_KEPALA_RATA = r"""#include <string>
+#include <sstream>
+#include <cmath>
+std::string D(double x) { std::ostringstream o; o << x; return o.str(); }
+void cekD(int no, std::string input, double hasil, double harapan) {
+    std::cout << "\n@@T|" << no << "|" << (std::fabs(hasil - harapan) < 0.001 ? 1 : 0) << "|" << input << "|" << D(hasil) << "|" << D(harapan) << std::endl;
+}
+"""
+
+_KEPALA_ISI = r"""#include <string>
+#include <sstream>
+std::string I(int x) { std::ostringstream o; o << x; return o.str(); }
+std::string S(int a[], int n) {
+    std::string r = "[";
+    for (int i = 0; i < n; i++) r += I(a[i]) + (i < n - 1 ? ", " : "");
+    return r + "]";
+}
+void cekI(int no, int n, int harapan[]) {
+    int data[50];
+    for (int i = 0; i < 50; i++) data[i] = 99;   // array awal diisi 99, supaya fungsi kosong ketahuan
+    FUNGSI(data, n);
+    bool ok = true;
+    for (int i = 0; i < n; i++) if (data[i] != harapan[i]) ok = false;
+    bool lewat = (data[n] != 99);                // elemen tepat setelah n elemen tidak boleh disentuh
+    if (lewat) ok = false;
+    std::cout << "\n@@T|" << no << "|" << (ok ? 1 : 0) << "|NAMA = " << n << "|" << S(data, n)
+              << (lewat ? " (menulis melewati n elemen)" : "") << "|" << S(harapan, n) << std::endl;
+}
+"""
+
+_KEPALA_TEKS = r"""#include <string>
+#include <sstream>
+std::string aman(std::string s) {
+    for (size_t i = 0; i < s.size(); i++) if (s[i] < 32 || s[i] > 126 || s[i] == '|') s[i] = '?';
+    return s;
+}
+void cekT(int no, std::string masuk, std::string harapan) {
+    char data[100];
+    int n = (int) masuk.size();
+    for (int i = 0; i < n; i++) data[i] = masuk[i];
+    FUNGSI(data, n);
+    std::string hasil(data, n);
+    std::ostringstream o; o << n;
+    std::cout << "\n@@T|" << no << "|" << (hasil == harapan ? 1 : 0) << "|NAMA = \"" << masuk << "\", panjang = " << o.str() << "|\"" << aman(hasil) << "\"|\"" << harapan << "\"" << std::endl;
+}
+"""
+
+_KEPALA_MATRIKS_INT = _KEPALA_HASIL + r"""#include <sstream>
+std::string I(int x) { std::ostringstream o; o << x; return o.str(); }
+std::string SM(int m[3][3]) {
+    std::string r = "[";
+    for (int i = 0; i < 3; i++) {
+        r += "[";
+        for (int j = 0; j < 3; j++) r += I(m[i][j]) + (j < 2 ? ", " : "");
+        r += "]";
+        if (i < 2) r += ", ";
+    }
+    return r + "]";
+}
+"""
+
+
 def _daftar(arr):
     return ", ".join(str(x) for x in arr)
 
@@ -165,17 +298,22 @@ def _buat_kode(s):
             panggilan.append(f'    cekB({i}, "{nama} = {n}", {f}({n}), {bol(hasil)});')
     elif jenis == "angka":
         kepala = _KEPALA_HASIL
+        enama = s.get("ekstra", "target")
+        enama = [enama] if isinstance(enama, str) else list(enama)
         for i, kas in enumerate(kasus, 1):
             arr, hasil = kas[0], kas[1]
-            ekstra = kas[2] if len(kas) > 2 else None   # parameter tambahan (opsional), mis. target
+            ekstra = list(kas[2:])   # parameter tambahan (opsional), mis. target, atau bawah dan atas
             # array kosong: isi sengaja 99 (bukan 0), supaya jawaban yang salah membaca elemen pertama ketahuan
             deklarasi.append(f"    int a{i}[] = {{{_daftar(arr)}}};" if arr else f"    int a{i}[1] = {{99}};")
             label = f"{nama} = [{_daftar(arr)}], jumlah = {len(arr)}"
             argumen = f"a{i}, {len(arr)}"
-            if ekstra is not None:
-                label += f", {s.get('ekstra', 'target')} = {ekstra}"
-                argumen += f", {ekstra}"
-            panggilan.append(f'    cek({i}, "{label}", {f}({argumen}), {hasil});')
+            for en, ev in zip(enama, ekstra):
+                label += f", {en} = {ev}"
+                argumen += f", {ev}"
+            if s.get("bool"):
+                panggilan.append(f'    cekB({i}, "{label}", {f}({argumen}), {bol(hasil)});')
+            else:
+                panggilan.append(f'    cek({i}, "{label}", {f}({argumen}), {hasil});')
     elif jenis == "huruf":
         kepala = _KEPALA_HASIL
         for i, (teks, cari, hasil) in enumerate(kasus, 1):
@@ -200,6 +338,43 @@ def _buat_kode(s):
         for i, (m, hasil) in enumerate(kasus, 1):
             deklarasi.append(f"    int m{i}[3][3] = {_mat(m)};  int h{i}[3][3] = {_mat(hasil)};")
             panggilan.append(f"    cek({i}, m{i}, h{i});")
+    elif jenis == "bilangan":
+        kepala = _KEPALA_HASIL
+        for i, (n, hasil) in enumerate(kasus, 1):
+            panggilan.append(f'    cek({i}, "{nama} = {n}", {f}({n}), {hasil});')
+    elif jenis == "dua":
+        kepala = _KEPALA_HASIL
+        nama2 = s.get("nama2", "b")
+        for i, (a, b, hasil) in enumerate(kasus, 1):
+            panggilan.append(f'    cek({i}, "{nama} = {a}, {nama2} = {b}", {f}({a}, {b}), {hasil});')
+    elif jenis == "karakter":
+        kepala = _KEPALA_KARAKTER
+        for i, (n, hasil) in enumerate(kasus, 1):
+            panggilan.append(f"    cekK({i}, \"{nama} = {n}\", {f}({n}), '{hasil}');")
+    elif jenis == "pecahan":
+        kepala = _KEPALA_RATA
+        for i, (n, hasil) in enumerate(kasus, 1):
+            panggilan.append(f'    cekD({i}, "{nama} = {n}", {f}({n}), {float(hasil)!r});')
+    elif jenis == "rata":
+        kepala = _KEPALA_RATA
+        for i, (arr, hasil) in enumerate(kasus, 1):
+            deklarasi.append(f"    int a{i}[] = {{{_daftar(arr)}}};")
+            label = f"{nama} = [{_daftar(arr)}], jumlah = {len(arr)}"
+            panggilan.append(f'    cekD({i}, "{label}", {f}(a{i}, {len(arr)}), {hasil});')
+    elif jenis == "isi":
+        kepala = _KEPALA_ISI.replace("FUNGSI", f).replace("NAMA", nama)
+        for i, (n, hasil) in enumerate(kasus, 1):
+            deklarasi.append(f"    int h{i}[] = {{{_daftar(hasil)}}};")
+            panggilan.append(f"    cekI({i}, {n}, h{i});")
+    elif jenis == "teks":
+        kepala = _KEPALA_TEKS.replace("FUNGSI", f).replace("NAMA", nama)
+        for i, (masuk, hasil) in enumerate(kasus, 1):
+            panggilan.append(f'    cekT({i}, "{_c(masuk)}", "{_c(hasil)}");')
+    elif jenis == "matriks_int":
+        kepala = _KEPALA_MATRIKS_INT
+        for i, (m, hasil) in enumerate(kasus, 1):
+            deklarasi.append(f"    int m{i}[3][3] = {_mat(m)};")
+            panggilan.append(f'    cek({i}, "{nama} = " + SM(m{i}), {f}(m{i}), {hasil});')
     else:
         raise ValueError(jenis)
     return kepala + "\nint main() {\n" + "\n".join(deklarasi + panggilan) + "\n    return 0;\n}\n"
@@ -254,7 +429,8 @@ def _kompilasi(kode):
     with open(src, "w", encoding="utf-8") as f:
         f.write(kode)
     flags = ["-static"] if os.name == "nt" else []
-    opsi = dict(capture_output=True, encoding="utf-8", errors="replace")
+    opsi = dict(capture_output=True, encoding="utf-8", errors="replace",
+                env=dict(os.environ, LC_ALL="C", LANG="C", LANGUAGE="C"))   # pesan error g++ selalu berbahasa Inggris
     try:
         c = subprocess.run([GPP, src, "-o", exe] + flags, **opsi)
         if c.returncode and flags:
@@ -331,8 +507,23 @@ def uji(line, cell):
     hasil, teks = [], [segs[0].strip()]
     for s in segs[1:]:
         baris, _, sisa = s.partition("\n")
-        hasil.append(baris.split("|"))
+        p = baris.split("|")
+        if len(p) > 5:            # kalau ada tanda | di bagian tengah, gabungkan lagi
+            p = p[:2] + ["|".join(p[2:-2])] + p[-2:]
+        p += [""] * (5 - len(p))
+        hasil.append(p)
         teks.append(sisa.strip())
+
+    # Fungsi void (jenis urut / matriks) yang belum diisi: array tidak berubah di SEMUA test.
+    # Fungsi yang benar pasti mengubah array di minimal satu test, jadi kondisi ini berarti
+    # fungsinya masih kosong. Semua test dianggap belum lolos supaya kerangka kosong tidak dapat nilai.
+    kosong = False
+    pemisah = {"urut": ", jumlah", "matriks": ", jumlah", "teks": ", panjang"}
+    if SOAL[no]["jenis"] in pemisah and len(hasil) == TOTAL[no]:
+        kosong = all(h[2].split(" = ", 1)[1].split(pemisah[SOAL[no]["jenis"]])[0] == h[3] for h in hasil)
+        if kosong:
+            for h in hasil:
+                h[1] = "0"
 
     total = TOTAL[no]
     lolos = sum(1 for h in hasil if h[1] == "1")
@@ -379,6 +570,9 @@ def uji(line, cell):
             isi += _pre(r.stderr)
         isi += "<div>Biasanya karena perulangan melewati batas array. Cek batas perulanganmu.</div>"
         out.append(_kotak("gagal", isi))
+    elif kosong:
+        out.append(_kotak("warn", "<b>Fungsi kamu belum mengubah isi array sama sekali</b>"
+                                  "<div>Tulis kodenya di bagian <code>// LENGKAPI DI SINI</code>, lalu Run lagi.</div>"))
     elif lolos == total:
         out.append(_kotak("ok", "<b>Semua test berhasil. Mantap!</b>"))
     elif all(h[1] == "1" for h in hasil if int(h[0]) <= TAMPIL):
